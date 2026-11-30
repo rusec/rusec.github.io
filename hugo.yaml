@@ -1,0 +1,7 @@
+baseURL: "https://www.rusec.club/"
+locale: "en-US"
+title: "RUSEC"
+
+module:
+  imports:
+  - path: github.com/rusec/osprey-delight/v5
