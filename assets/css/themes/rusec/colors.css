@@ -1,0 +1,30 @@
+:root {
+  --rusec-red: #d10a07;
+
+  --primary-fg-color: #f2f2f2;
+  --primary-bg-color: #000000;
+  --button-bg-color: var(--rusec-red);
+  --secondary-bg-color: #111111;
+
+  --accent-color: var(--rusec-red);
+  --alt-text-color: #a6a6a6;
+
+  --tagline-color: var(--primary-fg-color);
+
+  --button-fg-color: var(--primary-bg-color);
+  --full-nav-bg-color: var(--primary-bg-color);
+  --full-nav-fg-color: var(--primary-fg-color);
+
+  --link-shadow-color: var(--primary-bg-color);
+
+  --gallery-bg-color: var(--secondary-bg-color);
+  --gallery-modal-bg-color: var(--gallery-bg-color);
+  --gallery-overlay-bg-color: var(--primary-bg-color);
+  --gallery-overlay-title-color: var(--primary-fg-color);
+  --gallery-overlay-subtitle-color: var(--alt-text-color);
+  --gallery-modal-close-color: var(--primary-fg-color);
+
+  --footer-bg-color: var(--secondary-bg-color);
+  --footer-icon-color: var(--primary-fg-color);
+  --footer-text-color: var(--alt-text-color);
+}

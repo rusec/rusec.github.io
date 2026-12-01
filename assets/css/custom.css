@@ -1,0 +1,80 @@
+@media (max-width: 47.99em) {
+  .bg {
+    background-attachment: scroll;
+  }
+}
+
+.home-logo {
+  animation: scale-in-center .8s cubic-bezier(.25, .46, .45, .94) both;
+}
+
+header.bg {
+  position: relative;
+  background-color: #000;
+  background-size: contain;
+}
+
+header.bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .7);
+}
+
+header.bg > div {
+  position: relative;
+}
+
+footer {
+  height: auto;
+  padding: 2rem 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem 4rem;
+  text-align: left;
+}
+
+.footer-column h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.footer-column ul {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-column li {
+  list-style: none;
+  margin: 0;
+}
+
+.footer-column a {
+  color: var(--footer-icon-color);
+}
+
+.footer-column a:hover {
+  color: var(--accent-color);
+}
+
+.footer-column .icon {
+  width: 1em;
+  margin-right: .5rem;
+  fill: currentColor;
+}
+
+.footer-credits {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.footer-credits small {
+  font-size: .875rem;
+}

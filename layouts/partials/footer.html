@@ -1,0 +1,26 @@
+<footer>
+  <div class="footer-columns">
+    <div class="footer-column">
+      <h4>Sitemap</h4>
+      <ul>
+        <li><a href="{{ "/" | relLangURL }}">Home</a></li>
+        {{ range .Site.Menus.main -}}
+        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{ end -}}
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Connect</h4>
+      <ul>
+        {{ range .Site.Params.Social -}}
+        <li><a target="_blank" rel="noopener" href="{{ .url }}">{{ partial "icon" .type }} {{ .name }}</a></li>
+        {{ end -}}
+      </ul>
+    </div>
+  </div>
+  <div class="footer-credits">
+    <small>
+      {{ i18n "copyright" }} &copy; {{ now.Format "2006" }} Rutgers Security Club. Site source on <a href="https://github.com/rusec/rusec.github.io" target="_blank" rel="noopener">GitHub</a>.
+    </small>
+  </div>
+</footer>

@@ -5,3 +5,44 @@ title: "RUSEC"
 module:
   imports:
   - path: github.com/rusec/osprey-delight/v5
+
+Params:
+  description: "Rutgers Security Club Website"
+  theme: "rusec"
+  logoBig: "logo.png"
+  logoSmall: "logo.png"
+  favicon: "logo.png"
+  background: "background.png"
+  mdTagline: "# Rutgers Security Club"
+  copyright: true
+  Social:
+    - name: "Discord"
+      type: discord
+      url: "#"
+    - name: "GitHub"
+      type: github
+      url: "https://github.com/rusec"
+    - name: "Instagram"
+      type: instagram
+      url: "https://www.instagram.com/rutgerscyber/"
+    - name: "YouTube"
+      type: youtube
+      url: "https://www.youtube.com/@rusec4096"
+    - name: "TikTok"
+      type: tiktok
+      url: "https://www.tiktok.com/@rusec.security"
+
+  Image:
+    Background:
+      resizeOptions: "jpg q92 #000000"
+
+Menu:
+  Main:
+    - name: "About"
+      identifier: about
+      url: "/about/"
+      weight: 1
+    - name: "Blog"
+      identifier: blog
+      url: "/blog/"
+      weight: 2
