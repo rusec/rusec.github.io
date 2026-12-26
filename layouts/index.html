@@ -3,9 +3,30 @@
   {{ partial "head.html" . }}
   <body>
     {{ partial "body-top" . }}
-    <main>
+    <main id="main">
+      {{ with .Content }}
+      <section class="home-intro">
+        <div class="container">
+          <div class="content">{{ . }}</div>
+        </div>
+      </section>
+      {{ end }}
       <section class="blog" id="blog">
-        {{ partial "sections/blog.html" . }}
+        <div class="container">
+          <div class="row center-xs">
+            <div class="col-xs-12"><h1 aria-level="2">Latest Posts</h1></div>
+          </div>
+          <div class="row center-xs">
+            <div class="col-xs-12 posts-list">
+              {{ range first 2 (where site.RegularPages "Section" "blog") }}
+                {{ partial "post-entry.html" . }}
+              {{ end }}
+            </div>
+          </div>
+          <div class="row center-xs">
+            <div class="col-xs-12"><h3 role="none"><a href="{{ "blog/" | relLangURL }}">{{ partial "icon" (dict "context" . "name" "view") }} View all blog posts</a></h3></div>
+          </div>
+        </div>
       </section>
     </main>
     {{ partial "footer.html" . }}

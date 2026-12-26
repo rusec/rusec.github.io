@@ -1,0 +1,26 @@
+{{ $placeholder := .placeholder }}
+{{ $networks := dict "linkedin" "LinkedIn" "instagram" "Instagram" "linktree" "Linktree" "github" "GitHub" "discord" "Discord" "youtube" "YouTube" "tiktok" "TikTok" }}
+<div class="eboard">
+  {{ range .members }}
+  <div class="eboard-member">
+    {{ $name := .name }}
+    {{ $photo := and .photo (resources.Get .photo) }}
+    {{ if $photo }}
+      {{ $img := $photo.Fill "400x400 Center webp q85" }}
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy">
+    {{ else if $placeholder }}
+      <div class="eboard-photo-placeholder"></div>
+    {{ end }}
+    <h3>{{ .name }}</h3>
+    <p class="eboard-role">{{ .role }}</p>
+    {{ with .bio }}<p>{{ . }}</p>{{ end }}
+    {{ with .links }}
+    <div class="eboard-links">
+      {{ range . }}
+      <a href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ $name }} on {{ index $networks .type | default (title .type) }}">{{ partial "icon" (dict "context" $.page "name" .type) }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+  {{ end }}
+</div>

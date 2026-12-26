@@ -1,0 +1,94 @@
+<a class="skip-link" href="#main">Skip to content</a>
+{{ if .IsHome }}
+  <header class="row middle-xs center-xs banner-header">
+    <h1 class="visually-hidden">Rutgers Security Club</h1>
+    <div class="banner">
+      {{ range $name := slice "grid" "stars" "lock" "hud" "text" }}
+        {{ $depth := cond (in (slice "grid" "hud") $name) "lock" $name }}
+        {{ with resources.Get (printf "banner/%s.svg" $name) }}
+          <img class="banner-layer banner-{{ $depth }}{{ if eq $name "grid" }} banner-grid{{ end }}" src="{{ .RelPermalink }}" width="{{ cond (eq $name "grid") 3204 1204 }}" height="{{ cond (eq $name "grid") 1625 813 }}" alt="" decoding="async">
+        {{ else }}
+          {{ with resources.Get (printf "banner/%s.png" $name) }}
+            {{ $srcset := slice }}
+            {{ $src := . }}
+            {{ $img := . }}
+            {{ range slice 1280 1920 2560 }}
+              {{ $img = $src.Resize (printf "%dx webp q95 drawing" .) }}
+              {{ $srcset = $srcset | append (printf "%s %dw" $img.RelPermalink .) }}
+            {{ end }}
+            <img class="banner-layer banner-{{ $depth }}" src="{{ $img.RelPermalink }}"{{ if eq $name "lock" }} fetchpriority="high"{{ end }}
+              srcset="{{ delimit $srcset ", " }}"
+              sizes="{{ if eq $depth "stars" }}max(100vw, 148vh){{ else if eq $depth "text" }}35vw{{ else }}100vw{{ end }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" decoding="async">
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    </div>
+    <a class="scroll-hint" href="#main" aria-label="Scroll down">{{ partial "icon" (dict "context" . "name" "down") }}</a>
+    <noscript>
+      <h2>{{ partial "icon" (dict "context" . "name" "warning") }}</h2>
+      <h2>{{ i18n "noJsMsg" }}</h2>
+    </noscript>
+  </header>
+{{ end }}
+
+<nav class="row middle-xs center-xs {{ if not .IsHome -}} nav-fixed nav-shadow {{- end }}">
+  <div class="col-xs-6 col-sm-1 logo" style="{{ if not .IsHome }}visibility: visible;{{- end }}">
+    <a class="nav-home" href="{{ "/" | relLangURL }}" aria-label="RUSEC home">
+      {{ with resources.Get "favicon-dark.png" }}{{ $lock := (.Crop "148x240 Center").Resize "x64 png" }}<img class="nav-lock nav-lock-dark" src="{{ $lock.RelPermalink }}" width="{{ $lock.Width }}" height="{{ $lock.Height }}" alt="">{{ end }}
+      {{ with resources.Get "favicon-light.png" }}{{ $lock := (.Crop "148x240 Center").Resize "x64 png" }}<img class="nav-lock nav-lock-light" src="{{ $lock.RelPermalink }}" width="{{ $lock.Width }}" height="{{ $lock.Height }}" alt="">{{ end }}
+      <span class="nav-title">RUSEC</span>
+    </a>
+  </div>
+    {{ range .Site.Menus.main }}
+      <div class="col-xs-3 col-sm-2 nav-item">
+        <h3 role="none"><a href="{{ .URL }}">{{ if eq .Identifier "home" }}{{ partial "icon" (dict "context" $ "name" "home") }}{{ end }}{{ .Pre }}{{ .Name }}</a></h3>
+      </div>
+    {{ end }}
+  <button type="button" class="theme-toggle" aria-label="Switch to light mode" aria-pressed="false">
+    <span class="theme-icon-light">{{ partial "icon" (dict "context" . "name" "sun") }}</span>
+    <span class="theme-icon-dark">{{ partial "icon" (dict "context" . "name" "moon") }}</span>
+  </button>
+  <div class="col-xs-6 col-sm-1 nav-toggle" style="{{ if not .IsHome -}} visibility: visible; {{- end }}">
+      <a href="" class="nav-icon" onclick="return false" role="button" aria-label="Menu" aria-controls="nav-full" aria-expanded="false">
+        <span class="nav-icon-open">{{ partial "icon" (dict "context" . "name" "menu") }}</span>
+        <span class="nav-icon-close">{{ partial "icon" (dict "context" . "name" "back") }}</span>
+      </a>
+  </div>
+</nav>
+<script>
+  (function () {
+    var menu = document.querySelector("nav .nav-icon");
+    if (menu) {
+      new MutationObserver(function () {
+        menu.setAttribute("aria-expanded", String(menu.classList.contains("icon-active")));
+      }).observe(menu, { attributes: true, attributeFilter: ["class"] });
+    }
+  })();
+  (function () {
+    var root = document.documentElement;
+    var button = document.querySelector(".theme-toggle");
+    if (!button) return;
+    function sync() {
+      var light = root.getAttribute("data-theme") === "light";
+      button.setAttribute("aria-pressed", String(light));
+      button.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+    }
+    button.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      sync();
+    });
+    sync();
+  })();
+</script>
+
+<section class="nav-full row middle-xs center-xs" id="nav-full">
+  <div class="col-xs-12">
+    <div class="row middle-xs center-xs">
+      {{ range .Site.Menus.main }}
+        <div class="col-xs-12"><h1 role="none"><a href="{{ .URL }}">{{ .Pre }}{{ .Name }}</a></h1></div>
+      {{ end }}
+    </div>
+  </div>
+</section>

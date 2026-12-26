@@ -1,0 +1,19 @@
+{{- $src := .Get "src" -}}
+{{- $caption := .Get "caption" -}}
+{{- $alt := .Get "alt" | default ($caption | plainify) -}}
+{{- $w := .Get "width" -}}
+{{- $h := .Get "height" -}}
+<figure{{ with .Get "class" }} class="{{ . }}"{{ end }}>
+  {{- with resources.Get (strings.TrimPrefix "/" $src) }}
+    {{- $target := 1600 }}
+    {{- with $w }}{{ $target = mul (int .) 2 }}{{ end }}
+    {{- $img := . }}
+    {{- if gt .Width $target }}{{ $img = .Resize (printf "%dx webp q82" $target) }}{{ else }}{{ $img = .Process "webp q82" }}{{ end }}
+    <img src="{{ $img.RelPermalink }}" alt="{{ $alt }}" width="{{ $w | default $img.Width }}" height="{{ $h | default $img.Height }}" loading="lazy">
+  {{- else }}
+    <img src="{{ $src | relURL }}" alt="{{ $alt }}"{{ with $w }} width="{{ . }}"{{ end }}{{ with $h }} height="{{ . }}"{{ end }}>
+  {{- end }}
+  {{- with $caption }}
+  <figcaption><p>{{ . | markdownify }}</p></figcaption>
+  {{- end }}
+</figure>

@@ -1,0 +1,2 @@
+{{- $href := .Get "href" -}}
+<a class="button" href="{{ $href | relURL }}"{{ if or (hasPrefix $href "http://") (hasPrefix $href "https://") }} target="_blank" rel="noopener"{{ end }}>{{ with .Get "icon" }}{{ partial "icon" (dict "context" $.Page "name" .) }}{{ end }}{{ .Inner | .Page.RenderString }}</a>

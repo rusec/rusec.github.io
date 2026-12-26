@@ -1,0 +1,18 @@
+<script>
+  (function () {
+    var theme = "dark";
+    try { theme = localStorage.getItem("theme") || "dark"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+  })();
+</script>
+<link rel="preload" href="{{ "fonts/space-grotesk-v22-latin-600.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/source-sans-3-v20-latin-regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{ $light := resources.Get "favicon-light.png" }}
+{{ $dark := resources.Get "favicon-dark.png" }}
+{{ if and $light $dark }}
+  {{ $svg := printf `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><style>.d{display:none}@media (prefers-color-scheme:dark){.l{display:none}.d{display:inline}}</style><image class="l" width="256" height="256" href="data:image/png;base64,%s"/><image class="d" width="256" height="256" href="data:image/png;base64,%s"/></svg>` ($light.Content | base64Encode) ($dark.Content | base64Encode) }}
+  {{ $icon := resources.FromString "favicon.svg" $svg }}
+  <link rel="icon" type="image/svg+xml" href="{{ $icon.RelPermalink }}">
+  <link rel="icon" type="image/png" href="{{ $light.RelPermalink }}" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" href="{{ $dark.RelPermalink }}" media="(prefers-color-scheme: dark)">
+{{ end }}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale }}">
+  {{ partial "head.html" . }}
+  <body>
+    {{ partial "body-top" . }}
+    <main id="main">
+      <section class="container">
+        <section class="content">
+          <h1>{{ .Title }}</h1>
+          <article class="entry-content">
+            {{ .Content }}
+          </article>
+
+          <h2>Executive Board</h2>
+          {{ partial "eboard-members.html" (dict "members" hugo.Data.eboard.current "placeholder" true "page" .) }}
+
+          {{ with hugo.Data.eboard.past }}
+          <h2>Past Executive Boards (click to expand)</h2>
+          {{ range . }}
+          <details class="eboard-past">
+            <summary>{{ .label }}</summary>
+            {{ partial "eboard-members.html" (dict "members" .members "page" $) }}
+          </details>
+          {{ end }}
+          {{ end }}
+        </section>
+      </section>
+    </main>
+    {{ partial "footer.html" . }}
+    {{ partial "body-bottom" . }}
+  </body>
+</html>

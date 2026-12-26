@@ -1,24 +1,38 @@
 baseURL: "https://www.rusec.club/"
 locale: "en-US"
 title: "RUSEC"
+disableKinds: ["taxonomy", "term"]
+enableRobotsTXT: true
+
+privacy:
+  youtube:
+    privacyEnhanced: true
 
 module:
   imports:
   - path: github.com/rusec/osprey-delight/v5
+    mounts:
+    - source: archetypes
+      target: archetypes
+    - source: assets
+      target: assets
+    - source: data
+      target: data
+    - source: i18n
+      target: i18n
+    - source: layouts
+      target: layouts
+    - source: static
+      target: static
+      files: ["! fonts/**"] # excludes Roboto, Rubik, and Oxanium fonts from the theme
 
 Params:
   description: "Rutgers Security Club Website"
   theme: "rusec"
-  logoBig: "logo.png"
-  logoSmall: "logo.png"
-  favicon: "logo.png"
-  background: "background.png"
-  mdTagline: "# Rutgers Security Club"
-  copyright: true
   Social:
     - name: "Discord"
       type: discord
-      url: "#"
+      url: "https://discord.rusec.club"
     - name: "GitHub"
       type: github
       url: "https://github.com/rusec"
@@ -32,17 +46,17 @@ Params:
       type: tiktok
       url: "https://www.tiktok.com/@rusec.security"
 
-  Image:
-    Background:
-      resizeOptions: "jpg q92 #000000"
-
 Menu:
   Main:
+    - name: "Home"
+      identifier: home
+      url: "/"
+      weight: 1
     - name: "About"
       identifier: about
       url: "/about/"
-      weight: 1
+      weight: 2
     - name: "Blog"
       identifier: blog
       url: "/blog/"
-      weight: 2
+      weight: 3

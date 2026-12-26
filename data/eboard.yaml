@@ -1,0 +1,97 @@
+current:
+  # - name: "First Last"
+  #   role: "Example provided by the Webmaster"
+  #   bio: "" # optional line
+  #   photo: "eboard/firstname-l.jpg" # optional, a path under assets/
+  #   links:  # optional section
+  #   - type: linkedin
+  #     url: "https://..."
+  - name: "Ryan Petit"
+    role: "President"
+    bio: "I’m the current president of RUSEC for the 2026–2027 academic year! My main cyber interests are OSINT and cyber threat intelligence analysis. I’ve been involved in the club for a little over two years and have competed in competitions like Hivestorm, CCDC, and ISTS, just to name a few. My hope is that I can inspire like-minded individuals to pursue their interests and find a path in cybersecurity!"
+    photo: "eboard/ryan-p.png"
+  - name: "Adam K"
+    role: "Vice President"
+    bio: ""
+  - name: "Khushi Malik"
+    role: "Treasurer"
+    bio: "Hi! I’m a sophomore studying Computer Science with a minor in Critical Intelligence Studies! I’m interested in cybersecurity, especially red teaming, network security, and threat intelligence. I also enjoy working out and listening to music in my free time."
+    photo: "eboard/khushi-m.png"
+  - name: "Brandon Passmore"
+    role: "Secretary"
+    bio: "Hey everyone! My name is Brandon and I handle all of the announcements and social media posts! The cybersecurity role I want to pursue is in cloud security engineering, but I also find interest in red and blue teaming, cyber threat intelligence, and OSINT. Some of my interests are cars, being a barber, tinkering with electronics and hardware, and upcycling clothes."
+    photo: "eboard/brandon-p.png"
+  - name: "Matthew Chen"
+    role: "Director of Outreach"
+    bio: ""
+    photo: "eboard/matthew-c.png"
+  - name: "WiCyS President"
+    role: "Rutgers Women in CyberSecurity Chapter Head"
+    photo: "eboard/wicys.png"
+  - name: "Madox Chen"
+    role: "Editor & Designer"
+    bio: "I’ve always been big on computers and recently got into cybersecurity, so I decided to check RUSEC out and ended up meeting some great people along the way."
+    photo: "eboard/madox-c.png"
+  - name: "Anshumita Gaikwad"
+    role: "Editor & Designer"
+    photo: "eboard/anshumita-g.png"
+  - name: "Reuven Israeli"
+    role: "CTF Lead"
+    photo: "eboard/reuven-i.png"
+  - name: "Raymond Yung"
+    role: "Defensive Lead"
+    photo: "eboard/raymond-y.png"
+  - name: "Maggie Chen"
+    role: "Offense Lead"
+    bio: "This club helped me get into the field of cyber and its topics. I love the people in this club and how open everyone is."
+    photo: "eboard/maggie-c.png"
+  - name: "Georgi Petrov"
+    role: "System Administrator"
+    bio: "Here for like-minded people and a great community!"
+    photo: "eboard/georgi-p.png"
+  - name: "Ayesha Nabie"
+    role: "System Administrator"
+    bio: "Some of my hobbies are leisure reading urban fiction/self-help books, philanthropy, dance, and playing the piano!"
+    photo: "eboard/ayesha-n.png"
+  - name: "Rutvik Kodipaka"
+    role: "Director of Education"
+    bio: "Hey guys, my name is Rutvik! I am a junior majoring in ITI and minoring in Computer Science and Critical Intelligence Studies. My cybersecurity interests are cyber threat intelligence and networking. My hobbies are playing/watching sports, cooking, exploring, and bingeing movies."
+    photo: "eboard/rutvik-k.png"
+  - name: "Webmaster"
+    role: "I run the Discord and Website :)"
+    photo: "eboard/webmaster.png"
+
+past:
+  # - label: "Example board provided by the Webmaster"
+  #   members:
+  #     - name: "..."
+  #       role: "..."
+  - label: "2025–2026 Board"
+    members:
+      - name: "Ryan Petit"
+        role: "Vice President & Instructor"
+        links:
+          - type: linkedin
+            url: "https://www.linkedin.com/in/ryan-petit-437762305"
+      - name: "Brandon Schwartz"
+        role: "Treasurer"
+        links:
+          - type: instagram
+            url: "https://www.instagram.com/brandon__schwartz"
+      - name: "Maria"
+        role: "Secretary"
+        links:
+          - type: linkedin
+            url: "https://www.linkedin.com/in/maria-a-vaikath/"
+      - name: "Omar Battat"
+        role: "Research Head"
+      - name: "Rich Cosden"
+        role: "System Administrator"
+        links:
+          - type: linkedin
+            url: "https://www.linkedin.com/in/rich-c-19584b339/"
+      - name: "Georgi Petrov"
+        role: "System Administrator"
+        links:
+          - type: linktree
+            url: "https://georgi.thepetrovs.com/links/"

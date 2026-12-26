@@ -1,0 +1,35 @@
+{{ if .Site.Params.enforceSinglePage -}}
+<meta http-equiv="refresh" content="0; url={{ .Site.BaseURL }}">
+{{- else -}}
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale }}">
+  {{ partial "head.html" . }}
+  <body>
+    {{ partial "body-top" . }}
+    <main id="main">
+      <section class="blog" id="blog">
+        <div class="container">
+          <div class="row">
+            <div class="col-xs-12"><h1>{{ humanize .Type }}</h1></div>
+          </div>
+          {{ with .Content }}
+          <div class="row">
+            <div class="col-xs-12 content blog-intro">{{ . }}</div>
+          </div>
+          {{ end }}
+          <div class="row">
+            <div class="col-xs-12 posts-list">
+              {{ range .Data.Pages }}
+                {{ partial "post-entry.html" . }}
+              {{ end }}
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    {{ partial "footer.html" . }}
+    {{ partial "body-bottom" . }}
+  </body>
+</html>
+{{- end }}

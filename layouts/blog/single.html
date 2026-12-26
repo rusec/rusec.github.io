@@ -1,0 +1,50 @@
+{{ if .Site.Params.enforceSinglePage -}}
+<meta http-equiv="refresh" content="0; url={{ .Site.BaseURL }}">
+{{- else -}}
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale }}">
+  {{ partial "head.html" . }}
+  <body>
+    {{ partial "body-top" . }}
+    <main id="main">
+
+      <section class="container">
+        <section class="content">
+          <h1>{{ if .Params.heading }} {{ .Params.heading }} {{ else }} {{ .Title }} {{ end }}</h1>
+
+          {{ with .Description }}<p class="post-description">{{ . }}</p>{{ end }}
+
+            <div class="sub-header">
+              {{ with .Params.author }}by {{ . }} · {{ end }}{{ .Date.Format (.Site.Params.dateform | default "January 2, 2006") }}
+            </div>
+
+          {{ with .Params.image }}
+            {{ with resources.Get (strings.TrimPrefix "/" .) }}
+              {{ $img := .Fit "1200x1200 webp q82" }}
+              <img class="post-cover" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
+            {{ else }}
+              <img class="post-cover" src="{{ . | relURL }}" alt="">
+            {{ end }}
+          {{ end }}
+
+          <article class="entry-content">
+            {{ .Content }}
+          </article>
+
+          <div class="post-nav">
+            {{ with .PrevInSection }}
+              <a class="post-nav-prev" href="{{ .Permalink }}"><span class="post-nav-label">Previous post</span>&laquo; <span class="post-nav-title">{{ .Title }}</span></a>
+            {{ end }}
+            {{ with .NextInSection }}
+              <a class="post-nav-next" href="{{ .Permalink }}"><span class="post-nav-label">Next post</span><span class="post-nav-title">{{ .Title }}</span> &raquo;</a>
+            {{ end }}
+          </div>
+        </section>
+      </section>
+
+    </main>
+    {{ partial "footer.html" . }}
+    {{ partial "body-bottom" . }}
+  </body>
+</html>
+{{- end }}

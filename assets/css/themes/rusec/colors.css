@@ -1,8 +1,10 @@
 :root {
+  color-scheme: dark;
   --rusec-red: #d10a07;
+  --placeholder-color: #222222;
 
   --primary-fg-color: #f2f2f2;
-  --primary-bg-color: #000000;
+  --primary-bg-color: #111111;
   --button-bg-color: var(--rusec-red);
   --secondary-bg-color: #111111;
 
@@ -27,4 +29,13 @@
   --footer-bg-color: var(--secondary-bg-color);
   --footer-icon-color: var(--primary-fg-color);
   --footer-text-color: var(--alt-text-color);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --primary-fg-color: #111111;
+  --primary-bg-color: #f2f2f2;
+  --secondary-bg-color: #f2f2f2;
+  --alt-text-color: #5c5a58;
+  --placeholder-color: #d9d6d3;
 }
